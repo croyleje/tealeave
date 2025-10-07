@@ -1,0 +1,20 @@
+commands:
+- label: "Logout"
+  command: "loginctl"
+  args: "terminate-user $USER"
+
+- label: "Reboot"
+  command: "systemctl"
+  args: "reboot"
+
+- label: "Shutdown"
+  command: "systemctl"
+  args: "poweroff"
+
+- label: "Suspend"
+  command: "systemctl"
+  args: "suspend"
+
+- label: "Hibernate"
+  command: "systemctl"
+  args: "hibernate"
