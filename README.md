@@ -11,8 +11,8 @@ different location.  See the `config.yaml` file included in this repo as an
 example.  Note commands are rendered in the same order they appear in the config
 file.
 
-Font and boarder colors have __not__ been added to the congif file yet if you
-want to change the default colors take a look at the comments in `cmd/root.go`.
+Colors have been added to the `config.yaml` file but are __not__ required the
+values in the example config file are the defaults.
 
 #### Hyprland Configuration
 
