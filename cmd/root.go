@@ -78,14 +78,12 @@ type model struct {
 	config   Config
 }
 
-type Cmd struct {
-	Label   string `mapstructure:"label"`
-	Command string `mapstructure:"command"`
-	Args    string `mapstructure:"args"`
-}
-
 type Config struct {
-	Cmds []Cmd `mapstructure:"commands"`
+	Commands []struct {
+		Label   string `mapstructure:"label"`
+		Command string `mapstructure:"command"`
+		Args    string `mapstructure:"args"`
+	} `mapstructure:"commands"`
 }
 
 type keyMap struct {
@@ -159,11 +157,11 @@ func defaultCmd() {
 }
 
 func parse(m model, cmd string) {
-	for i := 0; i < len(m.config.Cmds); i++ {
+	for i := 0; i < len(m.config.Commands); i++ {
 		switch cmd {
 		default:
-			if cmd == m.config.Cmds[i].Label {
-				cmd := exec.Command("sh", "-c", m.config.Cmds[i].Command+" "+m.config.Cmds[i].Args)
+			if cmd == m.config.Commands[i].Label {
+				cmd := exec.Command("sh", "-c", m.config.Commands[i].Command+" "+m.config.Commands[i].Args)
 				err := cmd.Run()
 				cobra.CheckErr(err)
 			}
@@ -173,8 +171,8 @@ func parse(m model, cmd string) {
 
 func initialModel(config Config) model {
 	var cmds []string
-	for i := 0; i < len(config.Cmds); i++ {
-		cmds = append(cmds, config.Cmds[i].Label)
+	for i := 0; i < len(config.Commands); i++ {
+		cmds = append(cmds, config.Commands[i].Label)
 	}
 
 	return model{
