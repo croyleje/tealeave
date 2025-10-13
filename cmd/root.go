@@ -38,37 +38,6 @@ import (
 var cfgFile string
 var termWidth, termHight int
 
-var notSelected = lipgloss.NewStyle().
-	Bold(false).
-	Border(lipgloss.RoundedBorder()).
-	BorderForeground(lipgloss.Color("#bd93f9")).
-	Foreground(lipgloss.Color("#bd93f9")).
-	Align(lipgloss.Center).
-	Width(14).
-	Padding(1).
-	Margin(1)
-
-var selected = lipgloss.NewStyle().
-	Bold(true).
-	Border(lipgloss.RoundedBorder()).
-	BorderForeground(lipgloss.Color("#8be9fd")).
-	Foreground(lipgloss.Color("#8be9fd")).
-	Align(lipgloss.Center).
-	Width(14).
-	Padding(1).
-	Margin(1)
-
-var header = lipgloss.NewStyle().
-	Bold(true).
-	Italic(true).
-	Foreground(lipgloss.Color("#cdcdc9")).
-	Margin(0, 0, 1, 0)
-
-var helpView = lipgloss.NewStyle().
-	Italic(true).
-	Faint(true).
-	Foreground(lipgloss.Color("#6272a4"))
-
 type model struct {
 	keys     keyMap
 	position int
@@ -84,6 +53,10 @@ type Config struct {
 		Command string `mapstructure:"command"`
 		Args    string `mapstructure:"args"`
 	} `mapstructure:"commands"`
+	Primary   string `mapstructure:"primary"`
+	Secondary string `mapstructure:"secondary"`
+	Header    string `mapstructure:"header"`
+	Footer    string `mapstructure:"footer"`
 }
 
 type keyMap struct {
@@ -141,6 +114,12 @@ func (k keyMap) FullHelp() [][]key.Binding {
 }
 
 func defaultCmd() {
+	// Set default colors for ui elements.
+	viper.SetDefault("primary", "4")
+	viper.SetDefault("secondary", "13")
+	viper.SetDefault("header", "7")
+	viper.SetDefault("footer", "8")
+
 	var config Config
 	err := viper.Unmarshal(&config)
 	cobra.CheckErr(err)
@@ -230,6 +209,38 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 }
 
 func (m model) View() string {
+
+	var notSelected = lipgloss.NewStyle().
+		Bold(false).
+		Border(lipgloss.RoundedBorder()).
+		BorderForeground(lipgloss.Color(m.config.Primary)).
+		Foreground(lipgloss.Color(m.config.Primary)).
+		Align(lipgloss.Center).
+		Width(14).
+		Padding(1).
+		Margin(1)
+
+	var selected = lipgloss.NewStyle().
+		Bold(true).
+		Border(lipgloss.RoundedBorder()).
+		BorderForeground(lipgloss.Color(m.config.Secondary)).
+		Foreground(lipgloss.Color(m.config.Secondary)).
+		Align(lipgloss.Center).
+		Width(14).
+		Padding(1).
+		Margin(1)
+
+	var header = lipgloss.NewStyle().
+		Bold(true).
+		Italic(true).
+		Foreground(lipgloss.Color(m.config.Header)).
+		Margin(0, 0, 1, 0)
+
+	var footer = lipgloss.NewStyle().
+		Italic(true).
+		Faint(true).
+		Foreground(lipgloss.Color(m.config.Footer))
+
 	appName := header.Render("teaLeave v0.1")
 	var doc string
 
@@ -246,9 +257,9 @@ func (m model) View() string {
 
 	doc = lipgloss.JoinVertical(lipgloss.Center, appName, doc)
 
-	doc = lipgloss.JoinVertical(lipgloss.Center, doc, helpView.Render("\nVim keys or Tab/Shift-Tab to select [Enter] to execute."))
+	doc = lipgloss.JoinVertical(lipgloss.Center, doc, footer.Render("\nVim keys or Tab/Shift-Tab to select [Enter] to execute."))
 
-	doc = lipgloss.JoinVertical(lipgloss.Center, doc, helpView.Render("Press esc/q to quit."))
+	doc = lipgloss.JoinVertical(lipgloss.Center, doc, footer.Render("Press esc/q to quit."))
 
 	textWidth, textHeight := lipgloss.Size(doc)
 	marginW, marginH := (termWidth-textWidth)/2, (termHight-textHeight)/2

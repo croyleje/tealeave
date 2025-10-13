@@ -38,4 +38,4 @@ command to build the binary.
 - [x] Add config file support
 - [ ] Add default config generation
 - [ ] Add mouse support
-- [ ] Add colors to config.yaml
+- [x] Add colors to config.yaml

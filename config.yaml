@@ -1,3 +1,6 @@
+# Commands and args must be passed separately multiple args are supported but
+# must be space separated.  Note commands are render in order they are listed.
+
 commands:
 - label: "Logout"
   command: "loginctl"
@@ -18,3 +21,12 @@ commands:
 - label: "Hibernate"
   command: "systemctl"
   args: "hibernate"
+
+# Colors can be specified in ANSI 16 (4-bit, 0-15), ANSI 256 (8-bit, 16-255)
+# or RGB (24-bit, #??????) all must be in quotes.  Colors are optional the
+# values listed are the defaults if no colors are specified.
+
+# primary: "4"
+# secondary: "13"
+# header: "7"
+# footer: "8"
