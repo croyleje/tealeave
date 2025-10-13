@@ -86,8 +86,6 @@ type Cmd struct {
 
 type Config struct {
 	Cmds []Cmd `mapstructure:"commands"`
-	Fg   string
-	// Help bool  `mapstructure:"help"`
 }
 
 type keyMap struct {
