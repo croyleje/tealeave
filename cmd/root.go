@@ -93,7 +93,7 @@ var keys = keyMap{
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
 	Use:   "tealeave",
-	Short: "",
+	Short: "A TUI based logout prompt written in Go using the bubbletea framework.",
 	Long:  ``,
 	// Uncomment the following line if your bare application
 	// has an action associated with it:
