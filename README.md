@@ -3,6 +3,11 @@
 A lightweight, configurable _TUI_ based logout prompt written in Go using the
 [bubbletea](https://github.com/charmbracelet/bubbletea) library.
 
+## Installation
+A pre compiled binary for _tealeave_ is available in this repo or on the release
+page of this repo.  Put the binary somewhere in your ___$PATH___ and copy the
+default config to the proper location.
+
 ## Configuration
 
 _tealeave_ is configured via the `config.yaml` file located at
@@ -26,9 +31,8 @@ Below is the _windowrule_ and _bind_ I use to call __tealeave__.
 
 ## Building
 
-After changing the default colors in the `cmd/root.go` file you can use the
-`go run main.go` command to test your changes and then use `go build -o tealeave main.go`
-command to build the binary.
+To build from source clone this repo then `cd` into the repo and run `go build
+-o tealeave main.go`.
 
 ## Screenshot
 
@@ -36,6 +40,7 @@ command to build the binary.
 
 ### Todo
 - [x] Add config file support
+- [ ] Add shutdown hook
 - [ ] Add default config generation
 - [ ] Add mouse support
 - [x] Add colors to config.yaml
